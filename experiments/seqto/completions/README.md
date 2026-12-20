@@ -48,6 +48,8 @@ A useful diagnostic would keep the highest prediction and vary the remaining fou
 
 [Solver accounting](results/accounting.csv) · [Independent reruns](results/confirmation.csv) · [Reproduction](reproduction.md)
 
+**[Follow-up at 625 AT](../diversity625/README.md)** · Requiring six-cell separation increased coverage in eight fresh runs. All eight tied both PPO and direct ranking at 200 calls.
+
 ## Check this result
 
 Run `python -I -B -S check_results.py` here for the public checks. The [rerun guide](reproduction.md) gives the exact code revision, private input checksums, offline command and pass conditions. The scientific screen failed by one win. Reproducing that outcome is a successful verification. A changed result needs investigation.

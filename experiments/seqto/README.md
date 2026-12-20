@@ -1,5 +1,7 @@
 # SeqTO experiments on C-core actuator design
 
+**[625 AT diversity test](diversity625/README.md)** · Eight fresh paired runs at 200 evaluations tried 21 distinct designs with geometric spacing versus six with ordinary ranking. Both kept the same first-ranked proposal and finished tied with PPO in every run. The best force remained 73.7356 N.
+
 **[New C-core completions](completions/README.md)** · At 200 evaluations, using five calls for newly generated designs gained 0.321% over PPO on the held-out designer. Four wins and five ties fell one win short of the predeclared threshold. A fresh seed improved force by 1.369% at 500 AT and tied at the other two excitations. Keep PPO as the default.
 
 **[Earlier FEMM 5 trial](prospective/README.md)** · Across 27 new paired runs at 200 evaluations, geometric correction beat the original surrogate 10 times with 17 ties. Against PPO it won 3, tied 16 and lost 8. Even perfect selection from the same candidates could have improved mean force by only 0.049%.
