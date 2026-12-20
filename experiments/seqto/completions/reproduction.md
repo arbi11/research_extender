@@ -11,6 +11,8 @@
 
 The [method](method.md) defines the physics, action rules and estimand. The [protocol](protocol.md) was frozen before the new evaluations. **A successful reproduction reports four primary wins, five ties, zero losses and a failed five-win screen.** Do not count the separate fresh win as a fifth primary win.
 
+The [verification record](verification.md) reports the clean-environment rerun and includes an optional check of all 474 new field records.
+
 ## Pin the source
 
 | Record | Immutable revision |

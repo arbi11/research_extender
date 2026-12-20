@@ -1,6 +1,6 @@
 # Can the rebuilt force predictor find better C-core designs?
 
-[Reproduce on another machine](reproduction.md) · [Physics and model details](method.md) · [Adapt to another problem](transfer/README.md) · [Frozen protocol](protocol.md)
+[Reproduce on another machine](reproduction.md) · [Verification record](verification.md) · [Physics and model details](method.md) · [Adapt to another problem](transfer/README.md) · [Frozen protocol](protocol.md)
 
 **Keep PPO as the default.** Using the final five evaluations for new designs increased mean force by 0.321% on the held-out designer. It won four of the nine primary comparisons and tied the rest. The [rule fixed before the new solver runs](protocol.md) required at least five wins. Median gain was zero. The three fresh checks provide one additional win, which does not count toward the primary threshold.
 
