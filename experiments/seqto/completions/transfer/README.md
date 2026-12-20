@@ -45,3 +45,7 @@ The five tests should pass. The example produces the following scores on CPython
 6. Compare `best_value` per pair, recording wins, ties and losses. Use absolute differences for objectives with zero or negative values. Retain losses and report fresh cases separately. Check how often shortlists repeat across seeds before interpreting a gain.
 
 The C-core study used a 75-step horizon, 180 iron cells, two search waves and a NumPy sampler. The example uses exhaustive suffix enumeration and Python's random sampler. Port your own action limits, search bounds and data splits. For noisy outcomes, variable solver costs, or final-only objectives, redefine replication, accounting or eligible incumbents before using this template.
+
+## Moving to another electromagnetic design
+
+For a motor, see the [worked mapping and blank study record](new_study.md). It shows why a single torque score can cost several field solves and how to count them. Keep the original C-core results as a reference for the software checks only.

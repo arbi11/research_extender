@@ -4,6 +4,8 @@
 
 **[Earlier FEMM 5 trial](prospective/README.md)** · Across 27 new paired runs at 200 evaluations, geometric correction beat the original surrogate 10 times with 17 ties. Against PPO it won 3, tied 16 and lost 8. Even perfect selection from the same candidates could have improved mean force by only 0.049%.
 
+[Rerun the C-core experiment](completions/reproduction.md) · [Inspect the physics and model](completions/method.md) · [Apply the method elsewhere](completions/transfer/README.md)
+
 ## Original retrospective studies
 
 **Keep PPO as the default designer.** Across 15 matched cases, always choosing the move with the greatest immediate FEMM force underperformed PPO in 14 greedy runs and 13 equal-budget comparisons. Better field representations helped some prediction tasks, but none established a better end-to-end policy.
@@ -42,7 +44,7 @@ With Python 3.12, the public check uses only the standard library. It regenerate
 python verify.py
 ```
 
-### Reproduce all studies with the private archive
+### Reproduce the five retrospective studies with the private archive
 
 Extract the private replication package outside the checkout. Use its `inputs` folder, which contains the three designers' PPO trajectories, charged layouts, control decisions and cached field solves. No credentials or remote jobs are needed during the run. The package versions below match the original CPU experiments.
 
