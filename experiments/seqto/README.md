@@ -1,5 +1,7 @@
 # SeqTO experiments on C-core actuator design
 
+**[Experiment 7 at 625 AT](exp7/README.md)** · The 73.79337 N design stayed ahead on three meshes. None of 188 new one-cell swaps improved it. The field-assisted ranking placed the strongest tested design first in both groups.
+
 **[625 AT local refinement](refine625/README.md)** · Moving one iron cell raised the measured record from 73.73560 to 73.79337 N (+0.07834%) at 200 charged layouts. Both empty-cache confirmations matched. This was one run from a known successful seed.
 
 **[625 AT diversity test](diversity625/README.md)** · Eight fresh paired runs at 200 evaluations tried 21 distinct designs with geometric spacing versus six with ordinary ranking. Both kept the same first-ranked proposal and finished tied with PPO in every run. The best force remained 73.7356 N.
