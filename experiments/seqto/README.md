@@ -1,0 +1,59 @@
+# SeqTO experiments on C-core actuator design
+
+**Keep PPO as the default designer.** Across 15 matched cases, always choosing the move with the greatest immediate FEMM force underperformed PPO in 14 greedy runs and 13 equal-budget comparisons. Better field representations helped some prediction tasks, but none established a better end-to-end policy.
+
+This folder contains five retrospective studies dated 20 December 2026. They use three PPO designers, five excitation levels (125–625 ampere-turns) and archived FEMM 5 scores. The experiments trained 90 small neural networks on CPU and replayed saved decisions. They did not run new FEMM solves or train new PPO policies.
+
+## Results
+
+| Question | Finding | Evidence |
+|---|---|---|
+| Can a controller switch beat PPO? | Choosing from three whole-run strategies using two designers and evaluating on the third lost 0.34% on average at 450 solves. | [Controller selection](results/sensitivity/controller_summary.csv) |
+| Does looking ahead help? | With two sampled endings per action, selecting by actual final force gained 0.18% of reference force. Using the surrogate's predicted final force lost 0.05%. Only 40 states in 13 cases qualified. | [Matched replay](results/branch/replay_summary.csv) |
+| Can joint embedding predictive architectures (JEPA) help choose a move? | Predicting the embedding change beat copying the current embedding in 9 of 9 comparisons. On the 236 harder decisions, residual JEPA chose the strongest iron addition 84.05% of the time versus 84.79% for force alone. Mean force shortfall was 1.005% versus 0.983%. | [Transition models](results/transition/summary.csv) |
+| Can the old surrogate be recalibrated? | Median force error on high-performing layouts fell from 11.74% to 2.63%. The mean shortfall of its single top pick increased from 1.69% to 2.10%. | [Calibration](results/calibration/summary.csv) |
+| Does the field distribution help? | Predicting 42 averages of sorted field magnitudes reduced typical force error from 5.56% to 4.18% and improved equal-iron ordering from 72.89% to 78.39%. Results were mixed on the strongest layouts. | [Field summaries](results/field_probe/macro_means.csv) |
+
+The 90 fits comprise two studies with five objectives, three held-out designers and three initializations per objective. The existing ensemble is a reference with a larger training history. The designs, near-identical pairs and resampled endings are correlated. Nominal sample counts overstate independent evidence.
+
+### Why measure the final design?
+
+At 500 AT, one recorded decision after 12 identical moves illustrates the problem. Adding nine cells increased immediate force from 21.98 N to 29.35 N. Under stochastic PPO continuation, the higher immediate force led to a lower mean final force.
+
+| Choice | Immediate force | Recorded endings | Mean final force |
+|---|---:|---:|---:|
+| PPO choice | 21.98 N | 75 | 52.43 N |
+| Highest immediate force | 29.35 N | 47 | 45.68 N |
+| Third option | 21.98 N | 51 | 52.90 N |
+
+These are averages over existing trajectories. The replay estimates the effect of a single choice on states the policy explored. It cannot establish the benefit of repeated interventions throughout a new episode.
+
+## Run checks from this directory
+
+With Python 3.12, the public check uses only the standard library. It regenerates five controller tables in a temporary directory, recomputes model aggregates from the seed rows and checks the shortlist and replay counts.
+
+```bash
+python verify.py
+```
+
+### Reproduce all studies with the private archive
+
+Extract the private replication package outside the checkout. Use its `inputs` folder, which contains the three designers' PPO trajectories, charged layouts, control decisions and cached field solves. No credentials or remote jobs are needed during the run. The package versions below match the original CPU experiments.
+
+```bash
+python -m pip install -r requirements.txt
+python run_all.py --data-root /path/to/SeqTO_Replication/inputs
+python verify.py --compare runs
+```
+
+The runner writes to the ignored `runs/` directory. Keep it private. The public snapshot under `results/` includes 19 CSV tables and two data checks. Three per-state tables, saved actions, input layouts, model weights and field maps are excluded. The full check compares the 19 tables and the two JSON checks, allowing for small numeric differences across machines.
+
+## Methods and next experiment
+
+- [Whole-run controller selection](group_sensitivity.py) uses 15 rounded case scores from the original runs. The greedy endpoint uses the first play. The budget endpoint uses the best force within 450 charged solver calls.
+- [Action replay](results/branch/README.md) matches exact action histories before sampling separate decision and evaluation continuations.
+- [JEPA protocol](protocol.md) and [transition details](results/transition/README.md) distinguish the initial comparison from follow-up analyses. These models require a measured current field and focus on iron additions.
+- [Calibration](results/calibration/README.md) tests cross-designer corrections and candidate verification.
+- [Field supervision](results/field_probe/README.md) compares spatial targets, sorted targets and shuffled controls.
+
+**Next experiment.** Freeze a fresh set of PPO trajectories before evaluating the rankers. Compare PPO, the original surrogate and the geometry-corrected shortlist at equal total FEMM cost, including candidate generation. On the existing high-excitation pools, the geometry-aware top five included a design within 1% of the best in 8 of 9 cases, versus 4 of 9 for the original predictor. This was exploratory. A separate CNN test should compare the sorted-field loss with direct field prediction on the same fresh split.
