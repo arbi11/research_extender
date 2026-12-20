@@ -14,6 +14,7 @@ def audit(work, archive, initial):
     scores = {(r['designer'], r['at'], r['stream'], r['budget']): r
               for r in load(work / 'scores.json')}
     counts = []
+    opportunities = []
     for d in DESIGNERS:
         previous = {a: set() for a in ATS}
         with (archive / d / 'plays.jsonl').open() as f:
@@ -78,6 +79,19 @@ def audit(work, archive, initial):
                     require(max(cache[k] for k in plan['ppo']) == row['ppo_N'], 'PPO score')
                     require(max((cache[k] for k in full_seen), default=None) == row['full_oracle_N'],
                             'Ceiling error')
+                    added = set(full_seen) - set(plan['ppo'])
+                    ppo = row['ppo_N']
+                    added_best = max((cache[k] for k in added), default=None)
+                    ceiling = max(row['sub_N'], row['full_oracle_N'] or 0.)
+                    opportunities.append(dict(
+                        designer=d, at=at, stream=stream, budget=budget,
+                        full_seen=len(full_seen), full_beyond_ppo=len(added),
+                        spatial_picks_beyond_ppo=len(added.intersection(plan['choices']['spatial'])),
+                        best_added_full_N=added_best, ceiling_gain_pct=100 * (ceiling / ppo - 1),
+                        better_added_full=int((added_best or 0.) > ppo + 1e-5),
+                        better_intermediate=int(row['sub_N'] > ppo + 1e-5),
+                        any_opportunity=int(ceiling > ppo + 1e-5),
+                        spatial_improved=int(row['spatial_N'] > ppo + 1e-5)))
                     charged.update(plan['ppo'])
                     if budget == 200:
                         pools.update(full_seen)
@@ -95,7 +109,7 @@ def audit(work, archive, initial):
                                native_diagnostic_first=new_diagnostic,
                                native_diagnostic_only=len(new_keys - charged),
                                total_native=len(fresh), new_full=len(pools & new_keys)))
-    return counts
+    return counts, opportunities
 
 
 if __name__ == '__main__':
@@ -103,6 +117,7 @@ if __name__ == '__main__':
     for arg in ('work', 'archive', 'initial', 'out'):
         p.add_argument('--' + arg, type=Path, required=True)
     args = p.parse_args()
-    rows = audit(args.work, args.archive, args.initial)
+    rows, opportunities = audit(args.work, args.archive, args.initial)
     args.out.write_text(render(rows))
+    args.out.with_name("opportunities.csv").write_text(render(opportunities))
     print('All 27 trajectory groups reconciled.', sum(r['total_native'] for r in rows), 'new trial solves.')

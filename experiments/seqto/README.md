@@ -1,5 +1,9 @@
 # SeqTO experiments on C-core actuator design
 
+**[Fresh FEMM 5 trial](prospective/README.md)** · Across 27 new paired runs at 200 evaluations, geometric correction beat the original surrogate 10 times with 17 ties. Against PPO it won 3, tied 16 and lost 8. Even perfect selection from the same candidates could have improved mean force by only 0.049%.
+
+## Original retrospective studies
+
 **Keep PPO as the default designer.** Across 15 matched cases, always choosing the move with the greatest immediate FEMM force underperformed PPO in 14 greedy runs and 13 equal-budget comparisons. Better field representations helped some prediction tasks, but none established a better end-to-end policy.
 
 This folder contains five retrospective studies dated 20 December 2026. They use three PPO designers, five excitation levels (125–625 ampere-turns) and archived FEMM 5 scores. The experiments trained 90 small neural networks on CPU and replayed saved decisions. They did not run new FEMM solves or train new PPO policies.
@@ -48,7 +52,7 @@ python verify.py --compare runs
 
 The runner writes to the ignored `runs/` directory. Keep it private. The public snapshot under `results/` includes 19 CSV tables and two data checks. Three per-state tables, saved actions, input layouts, model weights and field maps are excluded. The full check compares the 19 tables and the two JSON checks, allowing for small numeric differences across machines.
 
-## Methods and next experiment
+## Methods and follow-up
 
 - [Whole-run controller selection](group_sensitivity.py) uses 15 rounded case scores from the original runs. The greedy endpoint uses the first play. The budget endpoint uses the best force within 450 charged solver calls.
 - [Action replay](results/branch/README.md) matches exact action histories before sampling separate decision and evaluation continuations.
@@ -56,4 +60,4 @@ The runner writes to the ignored `runs/` directory. Keep it private. The public 
 - [Calibration](results/calibration/README.md) tests cross-designer corrections and candidate verification.
 - [Field supervision](results/field_probe/README.md) compares spatial targets, sorted targets and shuffled controls.
 
-**Next experiment.** Freeze a fresh set of PPO trajectories before evaluating the rankers. Compare PPO, the original surrogate and the geometry-corrected shortlist at equal total FEMM cost, including candidate generation. On the existing high-excitation pools, the geometry-aware top five included a design within 1% of the best in 8 of 9 cases, versus 4 of 9 for the original predictor. This was exploratory. A separate CNN test should compare the sorted-field loss with direct field prediction on the same fresh split.
+**Follow-up completed.** The [new trial](prospective/README.md) compares PPO, the original surrogate and the geometry-corrected shortlist at equal total FEMM cost, including candidate generation. On the existing high-excitation pools, the geometry-aware top five included a design within 1% of the best in 8 of 9 cases, versus 4 of 9 for the original predictor. This was exploratory. A separate CNN test should compare the sorted-field loss with direct field prediction on the same fresh split.
