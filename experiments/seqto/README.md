@@ -1,5 +1,7 @@
 # SeqTO experiments on C-core actuator design
 
+**[625 AT local refinement](refine625/README.md)** · Moving one iron cell raised the measured record from 73.73560 to 73.79337 N (+0.07834%) at 200 charged layouts. Both empty-cache confirmations matched. This was one run from a known successful seed.
+
 **[625 AT diversity test](diversity625/README.md)** · Eight fresh paired runs at 200 evaluations tried 21 distinct designs with geometric spacing versus six with ordinary ranking. Both kept the same first-ranked proposal and finished tied with PPO in every run. The best force remained 73.7356 N.
 
 **[New C-core completions](completions/README.md)** · At 200 evaluations, using five calls for newly generated designs gained 0.321% over PPO on the held-out designer. Four wins and five ties fell one win short of the predeclared threshold. A fresh seed improved force by 1.369% at 500 AT and tied at the other two excitations. Keep PPO as the default.
