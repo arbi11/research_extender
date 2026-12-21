@@ -1,5 +1,7 @@
 # SeqTO experiments on C-core actuator design
 
+**[Experiment 9 at 625 AT](exp9/README.md)** · The same iron relocation improved 91 of 100 new pairs, with a mean gain of 0.353 N. Nine designs lost force. The 200 FEMM calls used one matched mesh.
+
 **[Experiment 8 at 625 AT](exp8/README.md)** · All five starting designs improved. Their mean pairwise separation fell from 11.6 to 6.5 relocations. The best new layout reached 73.38881 N in a 200-solve budget. The 73.79337 N record stands.
 
 **[Experiment 7 at 625 AT](exp7/README.md)** · The 73.79337 N design stayed ahead on three meshes. None of 188 new one-cell swaps improved it. The field-assisted ranking placed the strongest tested design first in both groups.
