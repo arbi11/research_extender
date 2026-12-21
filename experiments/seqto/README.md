@@ -1,5 +1,9 @@
 # SeqTO experiments on C-core actuator design
 
+**[Geometry and JEPA navigation](geometry/README.md)** · In an offline replay across 90 starts, transported JEPA directions gained 0.664 N per decision. A linear model of the two changed cells gained 0.840 N. The comparison used the same 200 measurements as Experiment 10.
+
+**[Experiment 10 at 625 AT](exp10/README.md)** · The frozen 1 T cutoff gained 0.037 N over always relocating the cell on the enriched 100-pair sample. That advantage disappeared when family E was excluded. The 73.79337 N record stands.
+
 **[Experiment 9 at 625 AT](exp9/README.md)** · The same iron relocation improved 91 of 100 new pairs, with a mean gain of 0.353 N. Nine designs lost force. The 200 FEMM calls used one matched mesh.
 
 **[Experiment 8 at 625 AT](exp8/README.md)** · All five starting designs improved. Their mean pairwise separation fell from 11.6 to 6.5 relocations. The best new layout reached 73.38881 N in a 200-solve budget. The 73.79337 N record stands.
