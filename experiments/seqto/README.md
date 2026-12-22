@@ -1,5 +1,7 @@
 # SeqTO experiments on C-core actuator design
 
+**[Experiment 12 · Searching from the 625 AT record](exp12/README.md)** · The best of 196 new layouts reached 73.52736 N. Four confirmation runs preserved the 73.79337 N record and verified the top three challengers. All 23 selected single moves with positive model scores lost force. A retrospective sensitivity check identified predictions that depended heavily on individual training layouts.
+
 **[Experiment 11 · Learning the value of an edit](exp11/README.md)** · Across five held-out families, the field-plus-force distance gained 0.775 N compared with 0.770 N for the linear baseline. An exploratory signed model using local iron and the starting field gained 1.050 N. Archived transfer checks covered 625, 500 and 375 AT. Zero new FEMM solves.
 
 **[Geometry and JEPA navigation](geometry/README.md)** · In an offline replay across 90 starts, transported JEPA directions gained 0.664 N per decision. A linear model of the two changed cells gained 0.840 N. The comparison used the same 200 measurements as Experiment 10.
