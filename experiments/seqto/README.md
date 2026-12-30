@@ -1,5 +1,7 @@
 # SeqTO experiments on C-core actuator design
 
+**[Experiment 14 · Does field direction help choose repairs?](exp14/README.md)** · Direction beat the matched scalar model by 1.0073 N per start. It won seven of eight disagreements on 28 designs. A simpler field ranking did better in a post hoc comparison. The best fresh design reached 73.35566 N, below the confirmed 73.79337 N record.
+
 **[Experiment 13 · Prospective uncertainty test](exp13/README.md)** · On 80 new starts, the stability check avoided 17 losses but missed six improvements. Mean gain increased by only 0.0142 N per decision. The best of 196 new designs reached 73.56970 N at 625 AT. The record stays at 73.79337 N.
 
 **[Experiment 12 · Searching from the 625 AT record](exp12/README.md)** · The best of 196 new layouts reached 73.52736 N. Four confirmation runs preserved the 73.79337 N record and verified the top three challengers. All 23 selected single moves with positive model scores lost force. A retrospective sensitivity check identified predictions that depended heavily on individual training layouts.
