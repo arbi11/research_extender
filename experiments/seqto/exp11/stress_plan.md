@@ -1,0 +1,7 @@
+# Additional archive checks after the direction study
+
+Use a single training pool for the four signed models in direction_plan.md. Reserve the union of all test keys and remove every measured training layout at most one relocation away. This leaves 523 of 595 labeled 625 AT training designs and 1,028 training edges. Test sets may overlap each other. Report them separately. No training on test forces or tuning between conditions.
+
+Use three historical pools of 180-cell masks (seed s2 and three trial caches, deduplicated within current with exact field and force agreement). As in the main study require two options per start. Test 625 AT first. Report 500 and 375 AT as out-of-current stress tests, using the exact same fitted model with the raw field in tesla. Do not rescale to the training excitation. Include one vote per eligible start, an equal-component sensitivity check, sign accuracy and best available gain. The alternative pool sizes and force ranges were inspected before fixing this test.
+
+Separately rank the 188 known Experiment 7 challengers from the reference layout, with only the reference field available. Record how many moves the model recommends as positive, the selected force including the option to stay, and the position of the best challenger. Break score ties lexicographically. The fact none improved was known in advance. This is a false-positive diagnostic in an old archive. It cannot validate discovery of a new record.

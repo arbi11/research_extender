@@ -1,0 +1,7 @@
+# Exploratory follow-up · Which way does force change?
+
+Added after evaluating the main geometry study and hindsight checks. This uses the same five purged folds and the same held-out decisions. It is exploratory even though we fix the following comparison before running it. No new solves or labels.
+
+Fit a signed change model with the original one-hot occupancy differences as the baseline. In three augmented models add (i) a local occupancy patch, (ii) a local measured field patch, or (iii) both. Use separate 3 by 3 patches at the removed and added cell in the **starting** layout. For field inputs use squared magnitudes in T². Center each context column using training-only means and scale each block to the same total mean squared norm as the cell difference. Use zero padding for the full grid. Fit both directions of each training edge by ridge regression using the original geometry pilot penalty for every method. Include no intercept. Select the highest positive score or stay. Repeat with the familiar exchange removed at evaluation.
+
+Compare equal-family mean force gains, sign accuracy over directed edges, and changed choices against the plain linear model. An existing baseline field is an additional input available to only two methods. No held-out candidate field may be used to score a move into that candidate. An exact zero score is abstention. Never count the old solver results as a prospective search. Use the same scores regardless of the evaluation graph.
